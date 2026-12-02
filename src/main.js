@@ -111,7 +111,7 @@ function vType(){return `
 <p class="lead">Pick one. We send you a quotation.</p>
 <p class="purpose">Start here. You can add the other kind later.</p>
 <div class="big2">
- <button class="choice" data-type="std"><img loading="lazy" decoding="async" src="${IMG.superbucket}" alt=""><h2>Standard Bucket</h2><p>Pick from our catalogue of buckets, hoppers, racks and cages.</p><span class="go">Browse the catalogue →</span></button>
+ <button class="choice" data-type="std"><div class="collage">${['superbucket','q_sb','q_sdcb','q_mc'].map(k=>`<img loading="lazy" decoding="async" src="${IMG[k]}" alt="">`).join('')}</div><h2>Standard Bucket</h2><p>Pick from our catalogue of buckets, hoppers, racks and cages.</p><span class="go">Browse the catalogue →</span></button>
  <button class="choice" data-type="custom"><img loading="lazy" decoding="async" src="${IMG.c_liftbucket}" alt=""><h2>Custom-Made Bucket</h2><p>Need a different size? Tell us what you need and we will design it.</p><span class="go">Describe what you need →</span></button>
  <button class="choice" data-type="svc"><img loading="lazy" decoding="async" src="${IMG.c_corbel}" alt=""><h2>Other Fabrication Services</h2><p>Water silos, end plates, corbels, mud tanks and customised steel fabrication.</p><span class="go">Describe what you need →</span></button>
  <button class="choice" data-type="lift"><img loading="lazy" decoding="async" src="${IMG.c_liftcard}" alt=""><h2>Lifting Frame &amp; Spreader Beam</h2><p>Tell us the load, span and lifting points and we will design it.</p><span class="go">Describe what you need →</span></button>
