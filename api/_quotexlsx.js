@@ -87,7 +87,7 @@ export async function buildQuoteXlsx(csv) {
   ws.mergeCells('B11:J11');
   cell('B11', title.toUpperCase(), { font: { bold: true, size: 12, color: { argb: RED } }, al: { horizontal: 'left', vertical: 'middle' } });
   ws.getRow(11).height = 22;
-  cell('B10', `Enquiry ref: ${meta['Enquiry reference'] || ''}`, { font: { size: 12, color: { argb: GREY } } });
+  ws.mergeCells('G10:J10'); cell('G10', `Enquiry ref: ${meta['Enquiry reference'] || ''}`, { font: { size: 12, color: { argb: GREY } }, al: { horizontal: 'left', vertical: 'middle' } }); // right side, under EMAIL
 
   // Table header
   ws.mergeCells('B12:G12');
