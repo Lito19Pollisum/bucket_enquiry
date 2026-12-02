@@ -1,6 +1,7 @@
 // Private enquiries dashboard API. Requires header x-admin-password matching ADMIN_PASSWORD (set in Vercel).
 import { timingSafeEqual } from 'node:crypto';
-import { sb, sbReady, clientIp, hits, addHit } from './_sb.js';
+import { sb, sbReady, sbUpload, clientIp, hits, addHit } from './_sb.js';
+import { buildQuoteXlsx } from './_quotexlsx.js';
 
 const PASS = process.env.ADMIN_PASSWORD || '';
 const STATUSES = ['new', 'quoted', 'won', 'lost', 'closed'];
@@ -26,6 +27,17 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       let b = req.body;
       if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+      if (b && b.regen === true) { // rebuild every draft quotation (newest 100 enquiries) with the current template
+        const rows = await sb('enquiries?kind=eq.enquiry&csv=not.is.null&select=ref,csv&order=created_at.desc&limit=100');
+        const done = [];
+        for (const r of rows || []) {
+          try {
+            const xl = await buildQuoteXlsx(r.csv);
+            if (xl) { await sbUpload(`${r.ref}/${r.ref}-Quotation.xlsx`, xl, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); done.push(r.ref); }
+          } catch (e) { console.error('regen failed', r.ref, e.message); }
+        }
+        return res.status(200).json({ ok: true, regenerated: done, checked: (rows || []).length });
+      }
       const id = Number(b && b.id);
       if (b && typeof b.quoted_by === 'string' && Number.isInteger(id)) {
         const who = b.quoted_by.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60);
