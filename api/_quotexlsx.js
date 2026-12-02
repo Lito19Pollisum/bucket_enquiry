@@ -66,8 +66,8 @@ export async function buildQuoteXlsx(csv) {
   // Page frame: title top left, logo mark top right
   addImg('hdr', 0.1, 1.1, 64, 64); // header logo from the Word quotation
   [2, 3, 4, 5].forEach(r => { ws.getRow(r).height = 16; });
-  ws.mergeCells('C2:J2'); cell('C2', 'POLLISUM FABRICATION PTE. LTD.', { font: { bold: true, size: 9, color: { argb: GREY } }, al: { vertical: 'middle' } });
-  ws.mergeCells('C3:J4'); cell('C3', 'QUOTATION', { font: { bold: true, size: 26, color: { argb: RED } }, al: { vertical: 'middle' } });
+  ws.mergeCells('C2:J2'); cell('C2', 'POLLISUM FABRICATION PTE. LTD.', { font: { bold: true, size: 18, color: { argb: GREY } }, al: { vertical: 'middle' } });
+  ws.mergeCells('C3:J4'); cell('C3', 'QUOTATION', { font: { bold: true, size: 16, color: { argb: RED } }, al: { vertical: 'middle' } });
 
   // Header block
   const date = new Date().toLocaleDateString('en-GB').replace(/\//g, '.');
@@ -87,7 +87,7 @@ export async function buildQuoteXlsx(csv) {
   ws.mergeCells('B11:J11');
   cell('B11', title.toUpperCase(), { font: { bold: true, size: 12, color: { argb: RED } }, al: { horizontal: 'left', vertical: 'middle' } });
   ws.getRow(11).height = 22;
-  cell('B10', `Enquiry ref: ${meta['Enquiry reference'] || ''}`, { font: { size: 8, color: { argb: GREY } } });
+  cell('B10', `Enquiry ref: ${meta['Enquiry reference'] || ''}`, { font: { size: 12, color: { argb: GREY } } });
 
   // Table header
   ws.mergeCells('B12:G12');
