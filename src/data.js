@@ -410,7 +410,7 @@ export const DATA = {
      "cap": "10.0 m³",
      "dims": "L3198 × W2861 × H3122 mm",
      "swl": "20.00 ton",
-     "self": "2500 kg",
+     "self": "2800 kg",
      "outlet": null,
      "extra": null
     }
